@@ -25,7 +25,7 @@ def reset_stats(filename="stats.txt"):
 def update_stats(stats, won, elapsed_time, filename="stats.txt"):
     """Update stats after a round and save them back to stats.txt."""
     # Step 1: Append stats"games_played" by 1
-    stats["gaes_played"] += 1
+    stats["games_played"] += 1
     # Step 2: If `won` is True:
     #   - Append stats["wins"] by 1
     #   - If stats["best_time"] is None or elapsed_time < stats["best_time"]:

@@ -112,8 +112,8 @@ def display_stats(stats):
     # Step 1: Print total games played, total wins, and win percentage
     # Step 2: Print the fastest win time (best_time) if the player has at least 1 win
     
-    total_games = stats["total_games"]
-    total_wins = stats["total_wins"]
+    total_games = stats["games_played"]
+    total_wins = stats["wins"]
 
     if total_games > 0:
         win_percentage = (total_wins / total_games) * 100
