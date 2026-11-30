@@ -24,25 +24,22 @@ def print_welcome():
 def print_game_rules(difficulty, max_tries):
     """Display the rules, number of tries, and color legend for the chosen mode."""
 
-    if difficulty == "E" or difficulty == "e":
-        
+    difficulty = difficulty.lower()
+
+    if difficulty == "e":
         print("Difficulty: Easy")
-        print("Number of attempts:", max_tries)
-        print("Guess the five-letter secret word!")
-        print()
 
-        print(GREEN_TILE + " GREEN " + RESET_COLOR,
-              "Correct letter and correct position.")
-
-        print(YELLOW_TILE + " YELLOW " + RESET_COLOR,
-              "Correct letter but incorrect position.")
-        
-    elif difficulty == "M" or difficulty == "m":
-        
+    elif difficulty == "m":
         print("Difficulty: Medium")
-        print("Number of attempts:", max_tries)
-        print("Guess the five-letter secret word!")
-        print()
+
+    elif difficulty == "h":
+        print("Difficulty: Hard")
+
+    print("Number of attempts:", max_tries)
+    print("Guess the five-letter secret word!")
+    print()
+
+    if difficulty == "e" or difficulty == "m":
 
         print(GREEN_TILE + " GREEN " + RESET_COLOR,
               "Correct letter and correct position.")
@@ -50,19 +47,14 @@ def print_game_rules(difficulty, max_tries):
         print(YELLOW_TILE + " YELLOW " + RESET_COLOR,
               "Correct letter but incorrect position.")
 
-    elif difficulty == "H" or difficulty == "h":
-        
-        print("Difficulty: Hard")
-        print("Number of attempts:", max_tries)
-        print("Guess the five-letter secret word!")
-        print()
+    elif difficulty == "h":
 
         print(YELLOW_TILE + " YELLOW " + RESET_COLOR,
               "Correct letter, but position is unknown.")
 
     print(GRAY_TILE + " GRAY " + RESET_COLOR,
           "No unmatched occurrence of this letter.")
-    
+
     print()
 
 def display_wordle_tiles(guess, feedback):
@@ -128,7 +120,7 @@ def display_stats(stats):
     else:
         win_percentage = 0
 
-    print("n===== PLAYER STATISTICS =====")
+    print("\n===== PLAYER STATISTICS =====")
     print("Total games played:", total_games)
     print("Total wins:", total_wins)
     print(f"Win percentage: {win_percentage:.1f}%")
@@ -144,14 +136,14 @@ def main():
     print_welcome()
     print_game_rules("E", 6)
     board_history = [
-        ("CRANE", ["GRAY", "GRAY", "YELLOW", "GRAY", "GREEN"]),
-        ("PLATE", ["YELLOW", "YELLOW", "YELLOW", "GRAY", "GREEN"])
+    ("CRANE", ["GRAY", "GRAY", "YELLOW", "GRAY", "GREEN"]),
+    ("PLATE", ["YELLOW", "YELLOW", "YELLOW", "GRAY", "GREEN"])
     ]
 
     display_board(board_history, 6)
     # display_board([], 6)
     guess = "PLATE"
-    feedback = ["GREEN", "GREEN", "GREEN", "YELLOW", "GRAY"]
+    feedback = ["YELLOW", "YELLOW", "YELLOW", "GRAY", "GREEN"]
     display_wordle_tiles(guess, feedback)
 
     display_game_results(False, "apple", 6, 97.52)

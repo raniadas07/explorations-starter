@@ -14,10 +14,12 @@ def get_max_tries(difficulty):
     """Determine how many guesses the player gets based on difficulty."""
     # Return 6 tries if the mode is 'easy', return 5 tries is the mode is 'medium' or 'hard'
     
-    if difficulty == "easy":
+    difficulty = difficulty.lower()
+
+    if difficulty == "e":
         return 6
 
-    elif difficulty == "medium" or difficulty == "hard":
+    elif difficulty == "m" or difficulty == "h":
         return 5
 
     else:
@@ -25,29 +27,24 @@ def get_max_tries(difficulty):
 
 def evaluate_guess(guess, secret_word, difficulty):
     """Compare guess against secret_word and assign tile colors ('GREEN', 'YELLOW', 'GRAY')."""
-    # Step 1: Initialize a list of 5 'GRAY' statuses
-    # Step 2: First pass - mark exact letter & position matches as 'GREEN'
-    # Step 3: Second pass - mark letters in the word but in the wrong spot as 'YELLOW'
-    # Step 4: If difficulty is 'hard', convert any 'GREEN' tiles to 'YELLOW' (no exact-spot clue)
-    # Step 5: Return the list of 5 color statuses
-    # Initialize all letters as GRAY
+    
     guess = guess.lower()
     secret_word = secret_word.lower()
 
-    # Initialize all letters as GRAY
+    # Step 1: Initialize all letters as GRAY
     feedback = ["GRAY"] * 5
 
     # Create a list of available secret letters
     remaining_letters = list(secret_word)
 
-    # First pass: find exact matches
+    # Step 2: First pass - find exact matches
     for i in range(5):
 
         if guess[i] == secret_word[i]:
             feedback[i] = "GREEN"
             remaining_letters[i] = None
 
-    # Second pass: find letters in the wrong position
+    # Step 3: Second pass - find letters in the wrong position
     for i in range(5):
 
         if feedback[i] != "GREEN":
@@ -56,14 +53,15 @@ def evaluate_guess(guess, secret_word, difficulty):
                 feedback[i] = "YELLOW"
                 remaining_letters.remove(guess[i])
 
-    # Convert GREEN tiles to YELLOW in hard mode
-    if difficulty == "hard":
+    # Step 4: Convert GREEN tiles to YELLOW in hard mode
+    if difficulty.lower() == "h":
 
         for i in range(5):
 
             if feedback[i] == "GREEN":
                 feedback[i] = "YELLOW"
 
+    # Step 5: Return the list of color statuses
     return feedback
 
 
@@ -71,39 +69,27 @@ def play_round(difficulty, target_word):
     """Run one complete round of Wordle from the first guess to win or loss, track board history,
     and measure time taken from start to finish.
     Return: result, time."""
-    # Step 1: Get max_tries and call board.print_game_rules()
-    # Step 2: Initialize an empty list `board_history = []` to store (guess, feedback) pairs
-    # Step 3: Record `start_time = time.time()` right before the first guess
-    # Step 4: Loop through each attempt from 1 up to max_tries:
-    #   - Get and validate user's 5-letter guess from words.is_valid_guess()
-    #   - Get color list via evaluate_guess(guess, secret_word, difficulty)
-    #   - Append (guess, feedback) to `board_history`
-    #   - Call board.display_board(board_history, max_tries) to print full board state
-    #   - If the user guess the right secret word: Calculate time, call results and return
-    # Step 5: If out of tries:
-    #   - Calculate time, call results, and return
-    # Determine the number of attempts
-    # Determine maximum attempts
+    
+    # Step 1: Determine maximum attempts and display rules
     max_tries = get_max_tries(difficulty)
 
     target_word = target_word.lower()
 
-    # Display game rules
     board.print_game_rules(difficulty, max_tries)
 
-    # Initialize board history
+    # Step 2: Initialize an empty board history
     board_history = []
 
-    # Display empty board
+    # Display the empty board
     board.display_board(board_history, max_tries)
 
-    # Start timer
+    # Step 3: Start the timer
     start_time = time.time()
 
-    # Loop through each attempt
+    # Step 4: Loop through each attempt
     for attempt in range(1, max_tries + 1):
 
-        # Validate the player's guess
+        # Get and validate the player's guess
         while True:
 
             guess = input("Enter your guess: ").strip().lower()
@@ -117,18 +103,16 @@ def play_round(difficulty, target_word):
             else:
                 break
 
-        # Evaluate the guess
-        feedback = evaluate_guess(
-            guess, target_word, difficulty
-        )
+        # Evaluate the guess and generate color feedback
+        feedback = evaluate_guess(guess, target_word, difficulty)
 
-        # Add guess and feedback to board history
+        # Append the guess and feedback to board history
         board_history.append((guess, feedback))
 
         # Display the updated board
         board.display_board(board_history, max_tries)
 
-        # Check for a win
+        # Check whether the player has won
         if guess == target_word:
 
             elapsed_time = time.time() - start_time
@@ -139,7 +123,7 @@ def play_round(difficulty, target_word):
 
             return True, elapsed_time
 
-    # Handle a loss after all attempts are used
+    # Step 5: Handle a loss if all attempts are used
     elapsed_time = time.time() - start_time
 
     board.display_game_results(
@@ -153,12 +137,15 @@ def main():
     board.print_welcome()
 
     difficulty = input(
-        "Choose easy, medium, or hard: "
+        "Choose your difficulty (E = Easy, M = Medium, H = Hard): "
     ).strip().lower()
 
-    while difficulty not in ["easy", "medium", "hard"]:
-        print("Invalid difficulty.")
-        difficulty = input("Choose a difficulty: ").strip().lower()
+    while difficulty not in ["e", "m", "h"]:
+        print("Invalid difficulty. Please try again.")
+
+        difficulty = input(
+            "Choose E, M, or H: "
+        ).strip().lower()
 
     target_word = "apple"
 
