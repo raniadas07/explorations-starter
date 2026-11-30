@@ -16,10 +16,10 @@ def get_max_tries(difficulty):
     
     difficulty = difficulty.lower()
 
-    if difficulty == "e":
+    if difficulty == "easy":
         return 6
 
-    elif difficulty == "m" or difficulty == "h":
+    elif difficulty == "medium" or difficulty == "hard":
         return 5
 
     else:
@@ -54,7 +54,7 @@ def evaluate_guess(guess, secret_word, difficulty):
                 remaining_letters.remove(guess[i])
 
     # Step 4: Convert GREEN tiles to YELLOW in hard mode
-    if difficulty.lower() == "h":
+    if difficulty.lower() == "hard":
 
         for i in range(5):
 

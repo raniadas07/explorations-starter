@@ -26,20 +26,20 @@ def print_game_rules(difficulty, max_tries):
 
     difficulty = difficulty.lower()
 
-    if difficulty == "e":
+    if difficulty == "easy":
         print("Difficulty: Easy")
 
-    elif difficulty == "m":
+    elif difficulty == "medium":
         print("Difficulty: Medium")
 
-    elif difficulty == "h":
+    elif difficulty == "hard":
         print("Difficulty: Hard")
 
     print("Number of attempts:", max_tries)
     print("Guess the five-letter secret word!")
     print()
 
-    if difficulty == "e" or difficulty == "m":
+    if difficulty == "easy" or difficulty == "medium":
 
         print(GREEN_TILE + " GREEN " + RESET_COLOR,
               "Correct letter and correct position.")
@@ -47,7 +47,7 @@ def print_game_rules(difficulty, max_tries):
         print(YELLOW_TILE + " YELLOW " + RESET_COLOR,
               "Correct letter but incorrect position.")
 
-    elif difficulty == "h":
+    elif difficulty == "hard":
 
         print(YELLOW_TILE + " YELLOW " + RESET_COLOR,
               "Correct letter, but position is unknown.")

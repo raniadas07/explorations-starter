@@ -92,7 +92,7 @@ def main():
         secret_word = words.get_secret_word(word_list)
             
     #   - Run a full round of the game in the game module, tracking whether the player won and how long it took.
-        won, elapsed_time = game.play_round(secret_word)
+        won, elapsed_time = game.play_round(difficulty, secret_word)
         
     #   - Update the player's win, loss, and best time records and save the new data to stats.txt.
     #   - Display the updated lifetime statistics through the board module.

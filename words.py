@@ -12,7 +12,7 @@ def _read_words_from_file(filename):
     """Helper function to read words from a text file, split them, and store as a list."""
     with open(filename, "r", encoding="utf-8") as file:
         # .split() handles words separated by newlines or spaces automatically
-        return [word.strip().upper() for word in file.read().split() if word.strip()]
+        return [word.strip().strip(",").upper() for word in file.read().split() if word.strip()]
 
 
 # Define 3 difficulty lists of 5-letter words by reading the 3 text files
