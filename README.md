@@ -58,6 +58,7 @@ For each code milestone, commit and push the version you’re submitting to GitH
 | **Prototype II** | Implement all planned features in a near-complete version. Test the main workflows and relevant edge cases. Keep a stable version available for Demo Day as you make changes. | Make the full workflow usable from start to finish. Refine controls, prompts, and output so someone else can try the program using the README. |
 | **Demo Day** | Submit a stable demo version that shows the main features. Bring a machine on which the program runs. | Walk visitors through what the program does and let them see or try the main interactions. |
 | **Final project** | Submit the complete program and all supporting files, incorporating bug fixes and other refinements since Demo Day. | Update the README to match the submitted version. Submit the group video and individual reflections described below. |
+*Prototype I: Our program can run in the console from beginning to end, so we have done with the main code required to run the program. We are still working on the graphics so that we can display it as a game that users can log in and see their scores compared to others. 
 
 ## Demo Day
 
