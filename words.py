@@ -6,6 +6,7 @@ Module manages vocabulary data: stores word according to 3 difficulty levels, ra
 # Define 3 difficulty of 5-letter words: EASY_WORDS, MEDIUM_WORDS, HARD_WORDS
 # import random
 # import 3 word_list.txt files, split and store them as lists
+
 import random
 
 def _read_words_from_file(filename):

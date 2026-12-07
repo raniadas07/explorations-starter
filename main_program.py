@@ -3,10 +3,10 @@ main_program.py
 Manages the difficulty selection menu, coordinates other modules, and maintains the game loop (including the "Play again?" Yes/No prompt).
 """
 
-# import fucntions from words.py, game.py, và board.py
+# import functions from words.py, game.py, và board.py
 
 import pygame
-
+import sys
 import words
 import game
 import board
@@ -226,6 +226,7 @@ def main():
     round_data = None
     message = ""
     ranking_page = 0
+    confetti = []
 
     # Main Pygame event loop
     while running:
@@ -258,6 +259,8 @@ def main():
             buttons = board.display_game_results(
                 screen, round_data
             )
+            if confetti:
+                board.update_and_draw_confetti(screen, confetti)
         elif current_screen == "stats":
             buttons = board.display_stats(
                 screen,
@@ -332,7 +335,9 @@ def main():
                                 current_player
                             )
                         )
-
+                        if current_screen == "results" and round_data["won"]:
+                            confetti = board.create_confetti()
+                        
                         break
 
                     elif event.key == pygame.K_ESCAPE:
@@ -418,6 +423,16 @@ def main():
                         current_screen = "stats"
                     elif clicked == "menu":
                         current_screen = "menu"
+                    elif clicked == "log_out":
+                        (
+                            current_screen,
+                            player_name,
+                            current_player,
+                            current_guess,
+                            round_data,
+                            message,
+                        ) = board.log_out()
+                        
                 # PERSONAL STATISTICS
                 elif current_screen == "stats":
                     if clicked == "reset":
@@ -457,6 +472,7 @@ def main():
         clock.tick(60)
     # Close Pygame when the main loop ends
     pygame.quit()
+    sys.exit()
 
 
 if __name__ == "__main__":

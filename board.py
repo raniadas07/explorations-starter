@@ -5,6 +5,7 @@ a completion timer, and a leaderboard.
 """
 
 import pygame
+import random
 
 # Window dimensions
 WIDTH = 650
@@ -112,6 +113,7 @@ def display_main_menu(screen, player_name, message):
         screen, "New Game",
         175, 310, 300, 55, GREEN_TILE
     )
+    
 
     buttons["stats"] = draw_button(
         screen, "My Statistics",
@@ -387,12 +389,17 @@ def display_game_results(screen, round_data):
 
     buttons["stats"] = draw_button(
         screen, "My Statistics",
-        175, 490, 300, 55
+        175, 480, 300, 55
     )
 
     buttons["menu"] = draw_button(
         screen, "Main Menu",
-        175, 570, 300, 55
+        175, 550, 300, 55
+    )
+    
+    buttons["log_out"] = draw_button(
+        screen, "Log out",
+        175, 620, 300, 55
     )
 
     return buttons
@@ -604,3 +611,49 @@ def display_confirmation(screen, question):
     )
 
     return buttons
+
+def log_out():
+    player_name = ""
+    current_guess = ""
+    round_data = None
+    message = "Logged out successfully."
+    state = "menu"
+
+    return "menu", "", None, "", None, ""
+
+def create_confetti(count=90):
+
+    colors = [
+        (255, 82, 82),
+        (255, 215, 64),
+        (105, 240, 174),
+        (68, 138, 255),
+        (224, 64, 251),
+        (255, 255, 255),
+    ]
+    particles = []
+    for _ in range(count):
+        from_left = random.choice([True, False])
+        x = 0 if from_left else WIDTH
+        y = random.randint(250, 500)
+        vx = random.uniform(2.5, 7.5) if from_left else random.uniform(-7.5, -2.5)
+        vy = random.uniform(-9.0, -3.0)
+        particles.append({
+            "x": x,
+            "y": y,
+            "vx": vx,
+            "vy": vy,
+            "size": random.randint(6, 11),
+            "color": random.choice(colors),
+        })
+    return particles
+
+
+def update_and_draw_confetti(screen, particles):
+    for p in particles:
+        p["x"] += p["vx"]
+        p["y"] += p["vy"]
+        p["vy"] += 0.25  
+        pygame.draw.rect(
+            screen, p["color"], (int(p["x"]), int(p["y"]), p["size"], p["size"])
+        )

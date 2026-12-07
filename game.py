@@ -3,7 +3,7 @@ game.py
 Module handles logic of the game: count number of guess times,
 compare each letter to return hints and check the condition of win/lose.
 """
-# import is_valid_guess từ words.py and the function display from board.py
+# import is_valid_guess from words.py and the function display from board.py
 # import time (used to measure time from round start to finish)
 
 import time
