@@ -7,7 +7,7 @@ compare each letter to return hints and check the condition of win/lose.
 # import time (used to measure time from round start to finish)
 
 import time
-import board
+# import board
 from words import is_valid_guess
 
 def get_max_tries(difficulty):
@@ -44,7 +44,7 @@ def evaluate_guess(guess, secret_word, difficulty):
             feedback[i] = "GREEN"
             remaining_letters[i] = None
 
-    # Step 3: Second pass - find letters in the wrong position
+    # Step 3: Second pass - identify misplaced letters
     for i in range(5):
 
         if feedback[i] != "GREEN":
@@ -69,68 +69,80 @@ def play_round(difficulty, target_word):
     """Run one complete round of Wordle from the first guess to win or loss, track board history,
     and measure time taken from start to finish.
     Return: result, time."""
+
+    round_data = {
+        "difficulty": difficulty,
+        "target_word": target_word.lower(),
+        "max_tries": get_max_tries(difficulty),
+        "board_history": [],
+        "attempts_used": 0,
+        "start_time": time.perf_counter(),
+        "finished": False,
+        "won": False,
+        "elapsed_time": 0
+    }
     
-    # Step 1: Determine maximum attempts and display rules
-    max_tries = get_max_tries(difficulty)
+    return round_data
 
-    target_word = target_word.lower()
+def submit_guess(round_data, guess):
+    """Validate and evaluate one guess."""
+    
+    #Prevent guesses after the round has ended
+    if round_data["finished"]:
+        return "This round has already ended."
+    
+    guess = guess.strip().lower()
+    
+    # Validate the length
+    if len(guess) != 5:
+        return "Please enter a five-letter word."
 
-    board.print_game_rules(difficulty, max_tries)
-
-    # Step 2: Initialize an empty board history
-    board_history = []
-
-    # Display the empty board
-    board.display_board(board_history, max_tries)
-
-    # Step 3: Start the timer
-    start_time = time.time()
-
-    # Step 4: Loop through each attempt
-    for attempt in range(1, max_tries + 1):
-
-        # Get and validate the player's guess
-        while True:
-
-            guess = input("Enter your guess: ").strip().lower()
-
-            if len(guess) != 5:
-                print("Please enter a five-letter word.")
-
-            elif not is_valid_guess(guess):
-                print("Invalid word. Please try again.")
-
-            else:
-                break
-
-        # Evaluate the guess and generate color feedback
-        feedback = evaluate_guess(guess, target_word, difficulty)
-
-        # Append the guess and feedback to board history
-        board_history.append((guess, feedback))
-
-        # Display the updated board
-        board.display_board(board_history, max_tries)
-
-        # Check whether the player has won
-        if guess == target_word:
-
-            elapsed_time = time.time() - start_time
-
-            board.display_game_results(
-                True, target_word, attempt, elapsed_time
-            )
-
-            return True, elapsed_time
-
-    # Step 5: Handle a loss if all attempts are used
-    elapsed_time = time.time() - start_time
-
-    board.display_game_results(
-        False, target_word, max_tries, elapsed_time
+    # Validate the guess
+    if not is_valid_guess(guess):
+        return "Invalid word. Please try again."
+    
+    # Evaluate the guess
+    feedback = evaluate_guess(
+        guess,
+        round_data["target_word"],
+        round_data["difficulty"]
     )
 
-    return False, elapsed_time
+    # Save the guess and feedback
+    round_data["board_history"].append((guess, feedback))
+
+    # Count the valid attempt
+    round_data["attempts_used"] += 1
+
+    # Check whether the player won
+    if guess == round_data["target_word"]:
+
+        round_data["won"] = True
+        round_data["finished"] = True
+
+    # Check whether the player lost
+    elif round_data["attempts_used"] == round_data["max_tries"]:
+
+        round_data["won"] = False
+        round_data["finished"] = True
+
+    # Calculate the completion time if the round ended
+    if round_data["finished"]:
+
+        round_data["elapsed_time"] = (
+            time.perf_counter() - round_data["start_time"]
+        )
+
+    return None
+
+def get_elapsed_time(round_data):
+    """Return the current or final elapsed time."""
+
+    if round_data["finished"]:
+        return round_data["elapsed_time"]
+
+    return time.perf_counter() - round_data["start_time"]
+    
 
 def main():
     
